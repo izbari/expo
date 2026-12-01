@@ -64,6 +64,11 @@ describe(createEntryRenamer, () => {
       '_package/.vscode/settings.json'
     );
   });
+  it(`renames _claude to .claude`, () => {
+    expect(rename('package/_claude/skills/release/SKILL.md', TarTypeFlag.FILE)).toEqual(
+      'package/.claude/skills/release/SKILL.md'
+    );
+  });
   it(`does not rename multiple instances of _vscode`, () => {
     expect(rename('_package/_vscode/foo/_vscode/settings.json', TarTypeFlag.FILE)).toEqual(
       '_package/.vscode/foo/_vscode/settings.json'
